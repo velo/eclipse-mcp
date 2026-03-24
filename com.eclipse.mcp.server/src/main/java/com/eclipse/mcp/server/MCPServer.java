@@ -18,7 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class MCPServer {
     
-    private static final int DEFAULT_PORT = 8080;
+    private static final int DEFAULT_PORT = 3627; // EMCP on phone keypad
     private ServerSocket serverSocket;
     private ExecutorService executor;
     private boolean running = false;

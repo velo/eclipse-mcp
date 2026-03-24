@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Eclipse MCP Server Tests
+Bundle-SymbolicName: com.eclipse.mcp.server.tests
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: Eclipse MCP
+Require-Bundle: org.junit,
+ org.eclipse.core.runtime,
+ com.eclipse.mcp.server
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: com.eclipse.mcp.server.tests

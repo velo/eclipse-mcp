@@ -24,7 +24,7 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **Environment:**
- - Eclipse Version: [e.g. 2024-12]
+ - Eclipse Version: [e.g. 2025-03]
  - Java Version: [e.g. 21]
  - OS: [e.g. Windows 11, Ubuntu 22.04]
  - Plugin Version: [e.g. 1.0.0]

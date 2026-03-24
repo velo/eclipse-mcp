@@ -25,6 +25,10 @@ Require-Bundle: org.eclipse.ui,
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Automatic-Module-Name: com.eclipse.mcp.server
 Bundle-ActivationPolicy: lazy
+Import-Package: org.junit.jupiter.api;resolution:=optional,
+ org.junit.jupiter.params;resolution:=optional,
+ org.junit.jupiter.params.provider;resolution:=optional
 Export-Package: com.eclipse.mcp.server,
  com.eclipse.mcp.server.handlers,
- com.eclipse.mcp.server.protocol
+ com.eclipse.mcp.server.protocol,
+ com.eclipse.mcp.server.tools

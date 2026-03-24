@@ -46,7 +46,7 @@ This project is an Eclipse plugin that provides MCP (Model Context Protocol) ser
 
 ### Testing
 - Use Eclipse Application run configuration for testing
-- Connect MCP client to localhost:8080
+- Connect MCP client to localhost:3627 (EMCP on phone keypad)
 - Test with JSON-RPC 2.0 messages
 
 ### Common Issues

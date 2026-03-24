@@ -69,7 +69,7 @@ jobs:
         echo "3. Restart Eclipse" >> RELEASE_NOTES.md
         echo "" >> RELEASE_NOTES.md
         echo "### Requirements" >> RELEASE_NOTES.md
-        echo "- Eclipse 2024-12 or later" >> RELEASE_NOTES.md
+        echo "- Eclipse 2025-03 (4.35.0) or later" >> RELEASE_NOTES.md
         echo "- Java 21 or later" >> RELEASE_NOTES.md
         
     - name: Create GitHub Release

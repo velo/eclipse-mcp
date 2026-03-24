@@ -25,7 +25,7 @@ Brief description of the changes in this PR.
 - [ ] All existing tests pass
 
 ## Eclipse Integration
-- [ ] Changes are compatible with Eclipse 2024-12+
+- [ ] Changes are compatible with Eclipse 2025-03 (4.35.0)+
 - [ ] OSGi bundle dependencies are correctly configured
 - [ ] No Maven dependencies mixed with OSGi bundles
 

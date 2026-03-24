@@ -55,7 +55,7 @@ public class MavenUpdateProjectTool implements Tool {
                 forceUpdate // forceUpdateDependencies
             );
             
-            MavenPlugin.getMavenProjectRegistry().refresh(updateRequest, monitor);
+            MavenPlugin.getMavenProjectRegistry().refresh(updateRequest);
             
             Map<String, Object> result = new HashMap<>();
             result.put("projectName", projectName);

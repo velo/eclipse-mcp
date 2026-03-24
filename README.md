@@ -35,7 +35,7 @@ This plugin exposes the following Eclipse functionality through MCP tools:
 
 The plugin consists of:
 
-- **MCP Server**: JSON-RPC 2.0 compliant server running on configurable port (default: 8080)
+- **MCP Server**: JSON-RPC 2.0 compliant server running on configurable port (default: 3627 - EMCP on phone keypad)
 - **Tool System**: Modular tool implementations for each Eclipse feature
 - **Resource System**: Access to workspace projects and files
 - **Eclipse Integration**: Deep integration with Eclipse JDT, Maven (M2E), and debug frameworks
@@ -54,6 +54,31 @@ To build for specific target platform:
 mvn clean install -Dtycho.targetPlatform=/path/to/eclipse/installation
 ```
 
+## Testing
+
+The project includes comprehensive unit and integration tests:
+
+```bash
+# Run all tests
+mvn clean test
+
+# Run tests with verbose output
+mvn clean test -X
+
+# Run only unit tests (skip integration tests)
+mvn clean test -Dtest=*Test
+```
+
+### Test Structure
+- **Unit Tests**: Test individual classes and components
+  - `MCPMessageTest` - MCP protocol message handling  
+  - `MCPErrorTest` - MCP error handling
+  - `InitializeHandlerTest` - Server initialization
+  - `ToolsListHandlerTest` - Available tools listing
+- **Integration Tests**: Test complete MCP server functionality
+  - `MCPServerTest` - Server lifecycle and configuration
+- **Test Plugin**: `com.eclipse.mcp.server.tests` - Separate OSGi test bundle
+
 ## Installation
 
 ### From Update Site
@@ -71,7 +96,7 @@ mvn clean install -Dtycho.targetPlatform=/path/to/eclipse/installation
 Configure the MCP Server through Eclipse preferences:
 - Go to Window → Preferences → MCP Server
 - Enable/disable the server
-- Configure server port (default: 8080)
+- Configure server port (default: 3627)
 - Set auto-start behavior
 
 ## Usage
@@ -97,7 +122,7 @@ Once installed and configured, the MCP server will start automatically when Ecli
 
 ## Requirements
 
-- Eclipse 2024-12 or later
+- Eclipse 2025-03 (4.35.0) or later
 - Java 21 or later
 - Maven projects require M2E plugin
 - Jackson OSGi bundles (typically included in Eclipse IDE packages)
@@ -131,12 +156,25 @@ eclipse-mcp/
 3. Add tool definition in `ToolsListHandler`
 4. Update documentation
 
-### Testing
+### Development Testing
 
-The plugin can be tested by:
+The plugin can be tested in development by:
 1. Running as Eclipse Application from the development environment
-2. Using a MCP client to connect to port 8080
+2. Using a MCP client to connect to port 3627
 3. Sending MCP requests to test tool functionality
+
+### Automated Testing
+
+Run the test suite:
+```bash
+mvn clean test
+```
+
+The tests validate:
+- MCP protocol message handling
+- Tool registration and listing  
+- Server lifecycle management
+- Handler functionality
 
 ## License
 
