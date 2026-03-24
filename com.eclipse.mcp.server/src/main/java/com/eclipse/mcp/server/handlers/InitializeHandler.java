@@ -8,7 +8,7 @@ public class InitializeHandler implements MCPRequestHandler {
     @Override
     public Object handle(Object params) throws Exception {
         Map<String, Object> result = new HashMap<>();
-        result.put("protocolVersion", "2024-11-05");
+        result.put("protocolVersion", "2025-03-26");
         
         Map<String, Object> capabilities = new HashMap<>();
         
