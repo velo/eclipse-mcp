@@ -1,6 +1,7 @@
 package com.eclipse.mcp.server.handlers;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.eclipse.mcp.server.tools.FindResourceTool;
@@ -55,11 +56,16 @@ public class ToolsCallHandler implements MCPRequestHandler {
         }
         
         Object result = tool.execute(argumentsMap);
-        
+
+        String textContent = objectMapper.writeValueAsString(result);
+        Map<String, Object> contentItem = new HashMap<>();
+        contentItem.put("type", "text");
+        contentItem.put("text", textContent);
+
         Map<String, Object> response = new HashMap<>();
-        response.put("content", result);
+        response.put("content", List.of(contentItem));
         response.put("isError", false);
-        
+
         return response;
     }
 }

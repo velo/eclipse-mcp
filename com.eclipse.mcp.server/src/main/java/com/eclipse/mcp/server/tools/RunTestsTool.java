@@ -44,8 +44,11 @@ public class RunTestsTool implements Tool {
     
     private Map<String, Object> runTests(String projectName, String testClass, String testMethod) throws CoreException {
         IProject project = ResourcesPlugin.getWorkspace().getRoot().getProject(projectName);
-        if (!project.exists() || !project.isOpen()) {
-            throw new IllegalArgumentException("Project not found or not open: " + projectName);
+        if (!project.exists()) {
+            throw new IllegalArgumentException("Project not found: " + projectName);
+        }
+        if (!project.isOpen()) {
+            project.open(new NullProgressMonitor());
         }
         
         IJavaProject javaProject = JavaCore.create(project);

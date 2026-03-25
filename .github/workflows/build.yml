@@ -2,29 +2,29 @@ name: Build Eclipse MCP Plugin
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
 
 jobs:
   build:
-    name: Build Plugin
+    name: Build and Test
     runs-on: ubuntu-latest
-    
+
     strategy:
       matrix:
         java-version: [21]
-        
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-      
+
     - name: Set up JDK ${{ matrix.java-version }}
       uses: actions/setup-java@v4
       with:
         java-version: ${{ matrix.java-version }}
         distribution: 'temurin'
-        
+
     - name: Cache Maven dependencies
       uses: actions/cache@v4
       with:
@@ -34,13 +34,18 @@ jobs:
         key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
         restore-keys: |
           ${{ runner.os }}-maven-
-          
-    - name: Build with Maven
-      run: mvn clean verify --batch-mode --no-transfer-progress
-      
-    - name: Run Tests
-      run: mvn test --batch-mode --no-transfer-progress
-      
+
+    - name: Install Xvfb and GTK dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y xvfb libgtk-3-0
+
+    - name: Build and run integration tests
+      run: |
+        Xvfb :99 -screen 0 1024x768x24 &>/dev/null &
+        export DISPLAY=:99
+        mvn clean verify --batch-mode --no-transfer-progress
+
     - name: Upload build artifacts
       uses: actions/upload-artifact@v4
       if: success()
@@ -50,7 +55,7 @@ jobs:
           com.eclipse.mcp.server/target/*.jar
           com.eclipse.mcp.updatesite/target/repository/**
         retention-days: 30
-        
+
     - name: Upload test results
       uses: actions/upload-artifact@v4
       if: always()
@@ -58,5 +63,4 @@ jobs:
         name: test-results
         path: |
           **/target/surefire-reports/**
-          **/target/failsafe-reports/**
         retention-days: 7

@@ -36,8 +36,11 @@ public class MavenUpdateProjectTool implements Tool {
     
     private Map<String, Object> updateMavenProject(String projectName, boolean forceUpdate) throws CoreException {
         IProject project = ResourcesPlugin.getWorkspace().getRoot().getProject(projectName);
-        if (!project.exists() || !project.isOpen()) {
-            throw new IllegalArgumentException("Project not found or not open: " + projectName);
+        if (!project.exists()) {
+            throw new IllegalArgumentException("Project not found: " + projectName);
+        }
+        if (!project.isOpen()) {
+            project.open(new NullProgressMonitor());
         }
         
         IMavenProjectRegistry projectRegistry = MavenPlugin.getMavenProjectRegistry();

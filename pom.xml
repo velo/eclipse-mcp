@@ -22,7 +22,7 @@
 
     <modules>
         <module>com.eclipse.mcp.server</module>
-        <!-- <module>com.eclipse.mcp.server.tests</module> -->
+        <module>com.eclipse.mcp.server.tests</module>
         <module>com.eclipse.mcp.feature</module>
         <module>com.eclipse.mcp.updatesite</module>
     </modules>

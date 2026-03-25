@@ -90,18 +90,23 @@ public class ToolsListHandler implements MCPRequestHandler {
         
         tools.add(createTool(
             "source_actions",
-            "Execute Eclipse source actions (Alt+Shift+S equivalent)",
+            "Execute Eclipse source actions (Alt+Shift+S equivalent). Generates code for all non-static fields, or specific fields if provided.",
             Map.of(
                 "type", "object",
                 "properties", Map.of(
                     "filePath", Map.of(
                         "type", "string",
-                        "description", "Path to the Java file"
+                        "description", "Path to the Java file (workspace-relative, e.g. /project/src/main/java/com/Foo.java)"
                     ),
                     "action", Map.of(
                         "type", "string",
                         "description", "Source action to perform",
                         "enum", List.of("generate_getters_setters", "generate_constructor", "generate_toString", "generate_hashcode_equals")
+                    ),
+                    "fields", Map.of(
+                        "type", "array",
+                        "items", Map.of("type", "string"),
+                        "description", "Optional list of field names to generate for. If omitted, uses all fields."
                     )
                 ),
                 "required", List.of("filePath", "action")
@@ -110,13 +115,13 @@ public class ToolsListHandler implements MCPRequestHandler {
         
         tools.add(createTool(
             "refactor_actions",
-            "Execute Eclipse refactoring actions (Alt+Shift+T equivalent)",
+            "Execute Eclipse refactoring actions headlessly. rename: requires parameters.elementName and parameters.newName. extract_method: requires parameters.offset, parameters.length, parameters.methodName. extract_variable: requires parameters.offset, parameters.length, parameters.variableName. inline: requires parameters.elementName.",
             Map.of(
                 "type", "object",
                 "properties", Map.of(
                     "filePath", Map.of(
                         "type", "string",
-                        "description", "Path to the Java file"
+                        "description", "Path to the Java file (workspace-relative, e.g. /project/src/main/java/com/Foo.java)"
                     ),
                     "action", Map.of(
                         "type", "string",
@@ -125,7 +130,7 @@ public class ToolsListHandler implements MCPRequestHandler {
                     ),
                     "parameters", Map.of(
                         "type", "object",
-                        "description", "Parameters for the refactoring action"
+                        "description", "Action-specific parameters: elementName (name of type/field/method), newName (for rename), offset/length (char offsets for extract), methodName/variableName (for extract)"
                     )
                 ),
                 "required", List.of("filePath", "action")

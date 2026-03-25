@@ -14,7 +14,7 @@
     <packaging>eclipse-test-plugin</packaging>
 
     <name>Eclipse MCP Server Plugin Tests</name>
-    <description>Tests for Eclipse MCP Server Plugin</description>
+    <description>Integration tests for Eclipse MCP Server Plugin</description>
 
     <build>
         <plugins>
@@ -23,10 +23,14 @@
                 <artifactId>tycho-surefire-plugin</artifactId>
                 <version>${tycho.version}</version>
                 <configuration>
-                    <skipTests>true</skipTests>
-                    <useUIHarness>false</useUIHarness>
+                    <useUIHarness>true</useUIHarness>
+                    <useUIThread>false</useUIThread>
+                    <systemProperties>
+                        <mcp.server.port>0</mcp.server.port>
+                    </systemProperties>
+                    <argLine>-Xmx1g</argLine>
                     <includes>
-                        <include>**/*Test.java</include>
+                        <include>**/*IT.java</include>
                     </includes>
                 </configuration>
             </plugin>

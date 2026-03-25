@@ -33,8 +33,11 @@ public class GetProblemsTool implements Tool {
     
     private Map<String, Object> getProblems(String projectName) throws CoreException {
         IProject project = ResourcesPlugin.getWorkspace().getRoot().getProject(projectName);
-        if (!project.exists() || !project.isOpen()) {
-            throw new IllegalArgumentException("Project not found or not open: " + projectName);
+        if (!project.exists()) {
+            throw new IllegalArgumentException("Project not found: " + projectName);
+        }
+        if (!project.isOpen()) {
+            project.open(new org.eclipse.core.runtime.NullProgressMonitor());
         }
         
         List<Map<String, Object>> errors = new ArrayList<>();

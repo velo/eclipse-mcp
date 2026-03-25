@@ -63,7 +63,14 @@ public class MCPServer {
         httpServer.start();
         running = true;
 
-        System.out.println("MCP Server (Streamable HTTP) started on port " + port);
+        System.out.println("MCP Server (Streamable HTTP) started on port " + getPort());
+    }
+
+    public int getPort() {
+        if (httpServer == null) {
+            return -1;
+        }
+        return httpServer.getAddress().getPort();
     }
 
     public void stop() {
